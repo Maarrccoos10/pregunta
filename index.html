@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tengo una pregunta</title>
+<meta name="description" content="Solo hay que pulsar un botón. Fácil.">
+<meta property="og:title" content="Tengo una pregunta">
+<meta property="og:description" content="Solo hay que pulsar un botón. Fácil.">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, tranquilo, con una broma escondida.
+   IDEA: una pantalla de app bien diseñada, como una story cuidada.
+   PICTURE: la pregunta enorme, con la palabra clave en cursiva editorial y una luz suave que respira detrás.
+   COLOUR and TYPE: casi negro, blanco roto, gris piedra; Instrument Serif para el titular, Inter para el resto.
+   LAYOUT: un único bloque centrado, mucho aire, botones debajo. */
+:root{--bg:#0d0d0e;--card:#141415;--ink:#f2f0ec;--mute:#8d8a85;--line:#2a2a2c;--glow:#b9a993}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+  padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));display:grid;place-items:center}
+.luz{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.luz i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.16;animation:flota 18s ease-in-out infinite alternate}
+.luz i:nth-child(1){background:var(--glow);top:-25vmax;left:-15vmax}
+.luz i:nth-child(2){background:#6f7a86;bottom:-30vmax;right:-20vmax;animation-delay:-9s;opacity:.12}
+@keyframes flota{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+.grano{position:fixed;inset:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card{position:relative;width:min(420px,100%);background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:24px;padding:40px 28px 34px;text-align:center;animation:entra 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}}
+.eti{font-size:13px;color:var(--mute);margin:0 0 18px;letter-spacing:.2px}
+.eti::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--glow);margin-right:8px;vertical-align:1px;animation:late 2s ease-in-out infinite}
+@keyframes late{50%{opacity:.3}}
+h1{font:400 clamp(40px,11vw,54px)/1.02 "Instrument Serif",Georgia,serif;margin:0 0 14px;letter-spacing:-.5px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--glow)}
+.sub{margin:0 0 30px;color:var(--mute);font-size:15px}
+.btns{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:60px}
+button{touch-action:manipulation;font:500 16px Inter,sans-serif;border-radius:999px;padding:13px 36px;min-height:48px;cursor:pointer;
+  transition:transform .3s cubic-bezier(.2,1.3,.4,1),background .2s}
+button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+#si{background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+#no{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#no.suelto{position:fixed;z-index:5;background:var(--bg);transition:left .35s cubic-bezier(.2,1.2,.4,1),top .35s cubic-bezier(.2,1.2,.4,1)}
+.burla{min-height:22px;margin-top:24px;font-size:14px;color:var(--mute);transition:opacity .2s}
+.salida{display:none;margin:10px 0 0;font-size:12.5px;color:var(--mute);opacity:.75}
+.salida.on{display:block;animation:entra .6s ease-out}
+#fin{display:none}
+#fin.on{display:block;animation:entra .9s cubic-bezier(.2,.8,.2,1)}
+#fin h1{font-size:clamp(44px,12vw,58px)}
+#fin .sub{color:var(--ink);opacity:.85;margin:0}
+.c{position:fixed;top:-20px;pointer-events:none;z-index:9;border-radius:1px;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(var(--r));opacity:.2}}
+@media(max-width:400px){.card{padding:34px 20px 28px;border-radius:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="luz"><i></i><i></i></div>
+<div class="grano"></div>
+
+<main class="card">
+  <section id="pregunta">
+    <p class="eti">Una pregunta rápida</p>
+    <h1 id="titulo">¿Te apetece <em>conocerme?</em></h1>
+    <p class="sub">Tómate tu tiempo. Bueno, tampoco mucho.</p>
+    <div class="btns">
+      <button id="si" type="button">Sí</button>
+      <button id="no" type="button">No</button>
+    </div>
+    <div class="burla" id="burla"></div>
+    <p class="salida" id="salida">(vale, si de verdad es que no, dímelo por insta y aquí no ha pasado nada)</p>
+  </section>
+
+  <section id="fin" aria-live="polite">
+    <p class="eti">Respuesta registrada</p>
+    <h1 id="titFin">Buena <em>elección.</em></h1>
+    <p class="sub">Sabía que tenías buen gusto. Ahora la prueba de verdad: ¿tortilla con cebolla o sin? Contesta por Insta, que esto es serio.</p>
+  </section>
+</main>
+
+<script>
+{
+  // Nombre opcional: añade #Laura al final del enlace
+  const nombre = decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g, ' ').trim();
+  if (nombre) {
+    const t = document.getElementById('titulo');
+    t.textContent = nombre + ', ¿te apetece ';
+    const em = document.createElement('em'); em.textContent = 'conocerme?'; t.appendChild(em);
+    const f = document.getElementById('titFin');
+    f.textContent = 'Buena elección, ';
+    const em2 = document.createElement('em'); em2.textContent = nombre + '.'; f.appendChild(em2);
+  }
+
+  const si = document.getElementById('si');
+  const no = document.getElementById('no');
+  const burla = document.getElementById('burla');
+  const salida = document.getElementById('salida');
+  const frases = ['Uy, casi', 'Ese botón no funciona, lo siento', 'Prueba con el de al lado', 'El botón también es tímido',
+    'Te veo con poca puntería hoy', 'El otro es más bonito, la verdad', 'Esto puede seguir toda la tarde',
+    'Yo tengo tiempo, ¿eh?', 'El de al lado no muerde', 'Respeto la insistencia'];
+  let intentos = 0;
+
+  // Devuelve el área visible de verdad: visualViewport descuenta barras y teclado en móvil
+  function zona() {
+    const v = window.visualViewport;
+    if (v) return { x: v.offsetLeft, y: v.offsetTop, w: v.width, h: v.height };
+    const d = document.documentElement;
+    return { x: 0, y: 0, w: d.clientWidth, h: d.clientHeight };
+  }
+
+  // Si el botón ha quedado fuera (giro del móvil, barra que aparece...), lo mete dentro
+  function encajar() {
+    if (!no.classList.contains('suelto')) return;
+    const z = zona(), r = no.getBoundingClientRect(), m = 16;
+    const x = Math.min(Math.max(r.left, z.x + m), z.x + z.w - r.width - m);
+    const y = Math.min(Math.max(r.top, z.y + m), z.y + z.h - r.height - m - 30);
+    no.style.left = x + 'px'; no.style.top = y + 'px';
+  }
+  addEventListener('resize', encajar);
+  if (window.visualViewport) visualViewport.addEventListener('resize', encajar);
+
+  // Mueve el botón No a un sitio aleatorio dentro de la pantalla
+  function huir(e) {
+    if (e) e.preventDefault();
+    const r = no.getBoundingClientRect();
+    if (!no.classList.contains('suelto')) {
+      // Lo saco de la tarjeta y lo cuelgo del body: si un padre tiene backdrop-filter,
+      // transform o filter, position:fixed se mide respecto a ese padre y no a la pantalla
+      document.body.appendChild(no);
+      no.style.left = r.left + 'px'; no.style.top = r.top + 'px';
+      no.classList.add('suelto');
+      void no.offsetWidth;
+    }
+    // Zona realmente visible (en móvil las barras del navegador tapan parte de innerHeight)
+    const z = zona(), m = 16;
+    const minX = z.x + m, minY = z.y + m;
+    const maxX = z.x + z.w - r.width - m, maxY = z.y + z.h - r.height - m - 30;
+    const s = si.getBoundingClientRect();
+    let x, y, n = 0, tapaSi;
+    do { // lejos del dedo y sin tapar el Sí
+      x = minX + Math.random() * Math.max(0, maxX - minX);
+      y = minY + Math.random() * Math.max(0, maxY - minY);
+      tapaSi = x < s.right + 10 && x + r.width > s.left - 10 && y < s.bottom + 10 && y + r.height > s.top - 10;
+      n++;
+    } while (n < 30 && (tapaSi || Math.hypot(x - r.left, y - r.top) < 150));
+    no.style.left = x + 'px'; no.style.top = y + 'px';
+
+    intentos++;
+    burla.style.opacity = 0;
+    setTimeout(() => { burla.textContent = frases[(intentos - 1) % frases.length]; burla.style.opacity = 1; }, 150);
+    si.style.transform = `scale(${Math.min(1 + intentos * 0.08, 1.6)})`;
+    if (intentos === 5) salida.classList.add('on');
+  }
+
+  no.addEventListener('pointerenter', huir);
+  no.addEventListener('pointerdown', huir);
+  no.addEventListener('touchstart', huir, { passive: false });
+  no.addEventListener('focus', () => huir());
+  no.addEventListener('click', huir);
+
+  // Confeti fino que cae despacio, en tonos neutros
+  function confeti() {
+    const tonos = ['#f2f0ec', '#b9a993', '#8d8a85', '#d8d2c8'];
+    for (let i = 0; i < 45; i++) {
+      const el = document.createElement('div');
+      el.className = 'c';
+      const w = 3 + Math.random() * 3;
+      el.style.cssText = `left:${Math.random()*100}vw;width:${w}px;height:${w*3.5}px;background:${tonos[i%4]};--r:${(Math.random()-.5)*900}deg;animation-duration:${2.6+Math.random()*2}s;animation-delay:${Math.random()*.8}s`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5500);
+    }
+  }
+
+  si.addEventListener('click', () => {
+    document.getElementById('pregunta').style.display = 'none';
+    no.remove();
+    document.getElementById('fin').classList.add('on');
+    confeti();
+  });
+}
+</script>
+</body>
+</html>
